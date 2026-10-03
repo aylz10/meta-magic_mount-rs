@@ -33,10 +33,9 @@ where
     Ok(())
 }
 
-pub fn update_desc(files: u32, symbols: u32) -> Result<()> {
+pub fn update_desc(file: u32, symbol: u32, ignore: u32) -> Result<()> {
     let text = format!(
-        "[😋 mount files/symbol {}] An implementation of a metamodule using Magic Mount.",
-        files + symbols
+        "[😋 MF {file},MS {symbol},IG {ignore}] An implementation of a metamodule using Magic Mount."
     );
 
     let cmd = if ksu::check_ksu() { "ksud" } else { "apd" };
